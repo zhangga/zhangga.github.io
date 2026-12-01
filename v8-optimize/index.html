@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="《鸣潮》TypeScript、PuerTS 与 V8 优化实践" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="/img/favicon.webp">
+    <title>张嘎</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+    <link rel='stylesheet' href='https://chinese-fonts-cdn.deno.dev/packages/lxgwwenkai/dist/LXGWWenKai-Regular/result.css' /> 
+<meta name="generator" content="Hexo 5.4.2"></head>
+    
+    
+
+    
+    
+
+
+
+    
+
+    
+    
+
+
+
+
+    
+    
+
+
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            
+                <div class="left-toc-container">
+                    <nav id="toc" class="bs-docs-sidebar"></nav>
+                </div>
+            
+        
+        <div class="paper">
+
+            
+
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="/img/favicon.webp" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">张嘎</a> 
+            <span class="description">游戏技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+    </ul>
+</div>
+
+                    
+                    
+
+                    
+                    
+
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    《鸣潮》TypeScript、PuerTS 与 V8 优化实践
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2026-12-01</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：3.4k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：13分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E3%80%8A%E9%B8%A3%E6%BD%AE%E3%80%8BTypeScript%E3%80%81PuerTS-%E4%B8%8E-V8-%E4%BC%98%E5%8C%96%E5%AE%9E%E8%B7%B5-%E2%80%94%E2%80%94-%E8%A7%86%E9%A2%91%E5%86%85%E5%AE%B9%E6%80%BB%E7%BB%93"><span class="post-toc-text">《鸣潮》TypeScript、PuerTS 与 V8 优化实践 —— 视频内容总结</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%9B%AE%E5%BD%95"><span class="post-toc-text">目录</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%80%E3%80%81%E8%84%9A%E6%9C%AC%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%EF%BC%8802-03-05-49%EF%BC%89"><span class="post-toc-text">一、脚本技术选型（02:03 - 05:49）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#1-1-%E5%90%84%E6%96%B9%E6%A1%88%E4%BC%98%E7%BC%BA%E7%82%B9%E5%AF%B9%E6%AF%94"><span class="post-toc-text">1.1 各方案优缺点对比</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#1-2-%E5%85%B3%E9%94%AE%E5%8F%96%E8%88%8D%E8%AF%B4%E6%98%8E"><span class="post-toc-text">1.2 关键取舍说明</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BA%8C%E3%80%81V8-GC-%E4%BC%98%E5%8C%96%EF%BC%8805-49-15-09%EF%BC%89"><span class="post-toc-text">二、V8 GC 优化（05:49 - 15:09）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-1-V8-GC-%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86%E4%B8%8E%E5%A0%86%E7%BB%93%E6%9E%84%EF%BC%8806-42-09-38%EF%BC%89"><span class="post-toc-text">2.1 V8 GC 基础原理与堆结构（06:42 - 09:38）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-2-%E4%BC%98%E5%8C%96%E5%89%8D-Profile-%E5%9F%BA%E7%BA%BF%EF%BC%8809-38%EF%BC%89"><span class="post-toc-text">2.2 优化前 Profile 基线（09:38）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-3-%E5%9B%9B%E6%AD%A5-V8-GC-%E4%BC%98%E5%8C%96%E5%AE%9E%E8%B7%B5"><span class="post-toc-text">2.3 四步 V8 GC 优化实践</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%BC%98%E5%8C%96-1%EF%BC%9A%E5%9F%BA%E7%A1%80%E4%BC%98%E5%8C%96-%E2%80%94%E2%80%94-%E9%80%9A%E7%94%A8-GC-%E5%87%8F%E8%B4%9F%E7%AD%96%E7%95%A5%EF%BC%8810-09%EF%BC%89"><span class="post-toc-text">优化 1：基础优化 —— 通用 GC 减负策略（10:09）</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%BC%98%E5%8C%96-2%EF%BC%9AIdle-GC-%E2%80%94%E2%80%94-%E5%88%A9%E7%94%A8%E5%B8%A7%E7%A9%BA%E9%97%B2%E6%97%B6%E9%97%B4%E6%89%A7%E8%A1%8C%E5%A2%9E%E9%87%8F-GC%EF%BC%8810-49-11-32%EF%BC%89"><span class="post-toc-text">优化 2：Idle GC —— 利用帧空闲时间执行增量 GC（10:49 - 11:32）</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%BC%98%E5%8C%96-3%EF%BC%9AGC-%E8%B0%83%E5%BA%A6%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96-%E2%80%94%E2%80%94-%E4%B8%BB%E5%8A%A8%E8%A7%A6%E5%8F%91%E5%B9%B3%E6%91%8A%E5%8D%A1%E9%A1%BF%EF%BC%8811-33-12-33%EF%BC%89"><span class="post-toc-text">优化 3：GC 调度策略优化 —— 主动触发平摊卡顿（11:33 - 12:33）</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%BC%98%E5%8C%96-4%EF%BC%9APuerTS-GC-Callback%EF%BC%88Weak-Callback%EF%BC%89%E4%BC%98%E5%8C%96%EF%BC%8812-34-14-20%EF%BC%89"><span class="post-toc-text">优化 4：PuerTS GC Callback（Weak Callback）优化（12:34 - 14:20）</span></a></li></ol></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-4-%E4%BC%98%E5%8C%96%E5%89%8D%E5%90%8E%E6%95%88%E6%9E%9C%E5%AF%B9%E6%AF%94%EF%BC%8814-21%EF%BC%89"><span class="post-toc-text">2.4 优化前后效果对比（14:21）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-5-GC-%E4%BC%98%E5%8C%96%E5%90%8E%E7%BB%AD%E8%AE%A1%E5%88%92%EF%BC%8814-37%EF%BC%89"><span class="post-toc-text">2.5 GC 优化后续计划（14:37）</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%89%E3%80%81%E6%B8%B8%E6%88%8F%E5%90%AF%E5%8A%A8%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96%EF%BC%88V8-amp-PuerTS%EF%BC%89%EF%BC%8815-10-20-39%EF%BC%89"><span class="post-toc-text">三、游戏启动速度优化（V8 &amp; PuerTS）（15:10 - 20:39）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#3-1-JS-Code-Caching%EF%BC%8815-28-17-49%EF%BC%89"><span class="post-toc-text">3.1 JS Code Caching（15:28 - 17:49）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#3-2-%E8%84%9A%E6%9C%AC%E5%8A%A0%E8%BD%BD%E4%BC%98%E5%8C%96%EF%BC%88LoadModule-%E4%BC%98%E5%8C%96%EF%BC%89%EF%BC%8817-50-20-39%EF%BC%89"><span class="post-toc-text">3.2 脚本加载优化（LoadModule 优化）（17:50 - 20:39）</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%9B%9B%E3%80%81TS-%E6%A1%86%E6%9E%B6%E5%B7%A5%E7%A8%8B%E5%8C%96%E5%AE%8C%E5%96%84%EF%BC%88PuerTS-%E6%89%A9%E5%B1%95%EF%BC%89%EF%BC%8820-40-28-24%EF%BC%89"><span class="post-toc-text">四、TS 框架工程化完善（PuerTS 扩展）（20:40 - 28:24）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#4-1-%E8%B7%A8%E8%AF%AD%E8%A8%80%E5%AF%B9%E8%B1%A1%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E7%AE%A1%E7%90%86%E4%B8%8E%E5%85%B8%E5%9E%8B%E8%B8%A9%E5%9D%91%EF%BC%8821-43-23-03%EF%BC%89"><span class="post-toc-text">4.1 跨语言对象生命周期管理与典型踩坑（21:43 - 23:03）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#4-2-%E9%80%9A%E7%94%A8%E8%84%9A%E6%9C%AC-Wrapper-%E5%BF%85%E5%A4%87%E6%A8%A1%E5%9D%97%E4%B8%8E-PuerTS-%E6%89%A9%E5%B1%95%EF%BC%8823-04-27-35%EF%BC%89"><span class="post-toc-text">4.2 通用脚本 Wrapper 必备模块与 PuerTS 扩展（23:04 - 27:35）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#4-3-%E5%85%B6%E4%BB%96%E6%9E%B6%E6%9E%84%E5%87%8F%E8%B4%9F%E5%AE%9E%E8%B7%B5%EF%BC%8827-35-28-24%EF%BC%89"><span class="post-toc-text">4.3 其他架构减负实践（27:35 - 28:24）</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BA%94%E3%80%81%E6%9C%AA%E6%9D%A5%E5%B1%95%E6%9C%9B%EF%BC%8828-25-29-25%EF%BC%89"><span class="post-toc-text">五、未来展望（28:25 - 29:25）</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%85%AD%E3%80%81%E5%90%8E%E7%BB%AD%E9%A1%B9%E7%9B%AE-V8-%E4%BC%98%E5%8C%96%E5%8F%82%E8%80%83%E6%A0%B8%E6%9F%A5%E6%B8%85%E5%8D%95%EF%BC%88%E5%BE%85%E9%AA%8C%E8%AF%81%EF%BC%89"><span class="post-toc-text">六、后续项目 V8 优化参考核查清单（待验证）</span></a></li></ol></li></ol>
+            
+        
+        <div class=".article-gallery"><h1 id="《鸣潮》TypeScript、PuerTS-与-V8-优化实践-——-视频内容总结"><a href="#《鸣潮》TypeScript、PuerTS-与-V8-优化实践-——-视频内容总结" class="headerlink" title="《鸣潮》TypeScript、PuerTS 与 V8 优化实践 —— 视频内容总结"></a>《鸣潮》TypeScript、PuerTS 与 V8 优化实践 —— 视频内容总结</h1><blockquote>
+<ul>
+<li><strong>视频标题</strong>：<code>[UnrealCircle]鸣潮——TypeScript、PuerTS、V8优化实践 | 库洛游戏 王宏波</code></li>
+<li><strong>视频链接</strong>：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1vW4y117Kh/">https://www.bilibili.com/video/BV1vW4y117Kh/</a></li>
+<li><strong>来源 / 时长</strong>：虚幻引擎官方（UnrealCircle），29 分 37 秒</li>
+<li><strong>整理依据</strong>：基于完整视频音轨与 PPT 画面逐段整理，文中所列数据、API 及代码示例均来自原视频内容。</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ol>
+<li><a href="#%E4%B8%80%E8%84%9A%E6%9C%AC%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B0203---0549">脚本技术选型</a></li>
+<li><a href="#%E4%BA%8Cv8-gc-%E4%BC%98%E5%8C%960549---1509">V8 GC 优化</a></li>
+<li><a href="#%E4%B8%89%E6%B8%B8%E6%88%8F%E5%90%AF%E5%8A%A8%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96v8--puerts1510---2039">游戏启动速度优化（V8 &amp; PuerTS）</a></li>
+<li><a href="#%E5%9B%9Bts-%E6%A1%86%E6%9E%B6%E5%B7%A5%E7%A8%8B%E5%8C%96%E5%AE%8C%E5%96%84puerts-%E6%89%A9%E5%B1%952040---2824">TS 框架工程化完善（PuerTS 扩展）</a></li>
+<li><a href="#%E4%BA%94%E6%9C%AA%E6%9D%A5%E5%B1%95%E6%9C%9B2825---2925">未来展望</a></li>
+<li><a href="#%E5%85%AD%E5%90%8E%E7%BB%AD%E9%A1%B9%E7%9B%AE-v8-%E4%BC%98%E5%8C%96%E5%8F%82%E8%80%83%E6%A0%B8%E6%9F%A5%E6%B8%85%E5%8D%95%E5%BE%85%E9%AA%8C%E8%AF%81">后续项目 V8 优化参考核查清单</a></li>
+</ol>
+<hr>
+<h2 id="一、脚本技术选型（02-03-05-49）"><a href="#一、脚本技术选型（02-03-05-49）" class="headerlink" title="一、脚本技术选型（02:03 - 05:49）"></a>一、脚本技术选型（02:03 - 05:49）</h2><p>演讲首先横向对比了 <strong>Blueprint</strong>、<strong>Lua</strong> 与 <strong>TypeScript</strong> 在大型 UE 项目中的优缺点：</p>
+<h3 id="1-1-各方案优缺点对比"><a href="#1-1-各方案优缺点对比" class="headerlink" title="1.1 各方案优缺点对比"></a>1.1 各方案优缺点对比</h3><table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="center">TypeScript</th>
+<th align="center">Lua</th>
+<th align="center">Blueprint</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>热更新</strong>（重点）</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td align="left"><strong>双端逻辑共享共用</strong>（重点）</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✗</td>
+</tr>
+<tr>
+<td align="left">可视化编程</td>
+<td align="center">✗</td>
+<td align="center">✗</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td align="left">编码效率</td>
+<td align="center">中等</td>
+<td align="center">中等</td>
+<td align="center">快</td>
+</tr>
+<tr>
+<td align="left"><strong>上手难度</strong>（重点）</td>
+<td align="center">中等</td>
+<td align="center">中等</td>
+<td align="center">简单</td>
+</tr>
+<tr>
+<td align="left"><strong>多人协作性</strong>（重点）</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✗</td>
+</tr>
+<tr>
+<td align="left">第三方库可用性</td>
+<td align="center">高</td>
+<td align="center">聊胜于无</td>
+<td align="center">少</td>
+</tr>
+<tr>
+<td align="left"><strong>配套开发工具完备性</strong>（重点）</td>
+<td align="center">完备</td>
+<td align="center">聊胜于无</td>
+<td align="center">少部分</td>
+</tr>
+<tr>
+<td align="left">运行时性能</td>
+<td align="center">和 Lua 等同</td>
+<td align="center">中</td>
+<td align="center">略低于 Lua</td>
+</tr>
+<tr>
+<td align="left"><strong>脚本引擎定制难度</strong>（重点）</td>
+<td align="center">高</td>
+<td align="center">中</td>
+<td align="center">中</td>
+</tr>
+<tr>
+<td align="left"><strong>可维护性</strong>（重点）</td>
+<td align="center">高</td>
+<td align="center">中</td>
+<td align="center">低</td>
+</tr>
+<tr>
+<td align="left">社区成熟度</td>
+<td align="center">高</td>
+<td align="center">中</td>
+<td align="center">中</td>
+</tr>
+<tr>
+<td align="left">业内人才密度</td>
+<td align="center">低</td>
+<td align="center">高</td>
+<td align="center">中</td>
+</tr>
+<tr>
+<td align="left">团队内熟悉程度</td>
+<td align="center">低</td>
+<td align="center">高</td>
+<td align="center">中</td>
+</tr>
+</tbody></table>
+<h3 id="1-2-关键取舍说明"><a href="#1-2-关键取舍说明" class="headerlink" title="1.2 关键取舍说明"></a>1.2 关键取舍说明</h3><ul>
+<li><strong>Blueprint</strong>：策划/美术参与度高，资源、配置、逻辑三位一体；但二进制资产导致多人协作与版本管理困难、运行时崩溃难回溯、复杂逻辑可维护性差，且依赖 UE 蓝图虚拟机，难以运行在非 DS 服务器上实现双端逻辑共用。</li>
+<li><strong>Lua</strong>：Runtime 简单（约 1 万多行代码）、易定制、业内人才多；但无类型系统维护成本高，IDE、性能分析、远程调试等周边工具短缺，第三方库少。</li>
+<li><strong>TypeScript</strong>：强类型、可多人协作、周边工具完备（IDE、Profiler、Debugger、混淆器等）、Web 生态丰富、性能与 Lua 等同；主要缺点是 <strong>JS 引擎（V8/JSC/SpiderMonkey）复杂度极高（V8 代码量十万~几十万行级别），定制维护成本高</strong>，且游戏行业存量人才较少。</li>
+</ul>
+<hr>
+<h2 id="二、V8-GC-优化（05-49-15-09）"><a href="#二、V8-GC-优化（05-49-15-09）" class="headerlink" title="二、V8 GC 优化（05:49 - 15:09）"></a>二、V8 GC 优化（05:49 - 15:09）</h2><h3 id="2-1-V8-GC-基础原理与堆结构（06-42-09-38）"><a href="#2-1-V8-GC-基础原理与堆结构（06-42-09-38）" class="headerlink" title="2.1 V8 GC 基础原理与堆结构（06:42 - 09:38）"></a>2.1 V8 GC 基础原理与堆结构（06:42 - 09:38）</h3><ol>
+<li><strong>分代 GC 哲学（两代模型）</strong><ul>
+<li>假设大部分对象生命周期很短，存活对象通常较长寿。</li>
+<li><strong>Minor GC（Scavenger）</strong>：仅收集新生代垃圾，通过 <code>From-space</code> 与 <code>To-space</code> 半空间复制倒腾存活对象。</li>
+<li><strong>Major GC（Mark-Sweep-Compact）</strong>：全量 GC，回收所有已死亡对象。</li>
+</ul>
+</li>
+<li><strong>V8 堆内存结构</strong><ul>
+<li><code>New Space</code>（新生代）：<code>From-space (semi)</code> + <code>To-space (semi)</code>，大部分对象诞生于此。</li>
+<li><code>Old Space</code>（老生代）：<code>Old Pointer Space</code> + <code>Old Data Space</code>，存放新生代晋升或直接创建的对象。</li>
+<li><code>Large Object Space</code>：单个 1MB 页无法容纳的大对象直接分配于此，<strong>不可进行复制和移动</strong>。</li>
+<li><code>Map Space</code>：保存对象结构（Hidden Class / Map）。</li>
+<li><code>JIT Code Space</code>：存储编译器 JIT 编译生成的代码。</li>
+</ul>
+</li>
+<li><strong>Orinoco 垃圾收集器三大策略</strong><ul>
+<li><strong>Parallel（并行）</strong>：主线程与辅助线程同时 GC（主线程暂停，产生 STW 卡顿）。</li>
+<li><strong>Incremental（增量）</strong>：主线程间歇执行少量 GC 工作，类似分帧计算。</li>
+<li><strong>Concurrent（并发）</strong>：主线程继续执行 JS，辅助线程完全在后台执行 GC。</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-2-优化前-Profile-基线（09-38）"><a href="#2-2-优化前-Profile-基线（09-38）" class="headerlink" title="2.2 优化前 Profile 基线（09:38）"></a>2.2 优化前 Profile 基线（09:38）</h3><ul>
+<li>GC 单次峰值耗时约 <strong>66.9ms</strong>；</li>
+<li>平均每 <strong>20~40 秒</strong> 发生一次大 GC，每次耗时均超过 <strong>50ms</strong>，每次触发必然造成明显掉帧卡顿。</li>
+</ul>
+<h3 id="2-3-四步-V8-GC-优化实践"><a href="#2-3-四步-V8-GC-优化实践" class="headerlink" title="2.3 四步 V8 GC 优化实践"></a>2.3 四步 V8 GC 优化实践</h3><h4 id="优化-1：基础优化-——-通用-GC-减负策略（10-09）"><a href="#优化-1：基础优化-——-通用-GC-减负策略（10-09）" class="headerlink" title="优化 1：基础优化 —— 通用 GC 减负策略（10:09）"></a>优化 1：基础优化 —— 通用 GC 减负策略（10:09）</h4><ul>
+<li>减少脚本创建的临时对象数量；</li>
+<li>引入对象池复用高频对象；</li>
+<li>慎用 JS 字符串相关操作函数；</li>
+<li>慎用 <code>FString</code> / <code>FName</code> / <code>FText</code> 从 JS 向 UE 传递参数（存在隐式编码转换与对象分配）；</li>
+<li>警惕隐式创建对象的场景（如 <code>Vector3</code> 等数学库操作会隐式创建新对象）。</li>
+<li><em>实践结论</em>：仅靠业务层基础优化远远达不到让 GC 可控的目标，必须结合底层调度与绑定层改造。</li>
+</ul>
+<h4 id="优化-2：Idle-GC-——-利用帧空闲时间执行增量-GC（10-49-11-32）"><a href="#优化-2：Idle-GC-——-利用帧空闲时间执行增量-GC（10-49-11-32）" class="headerlink" title="优化 2：Idle GC —— 利用帧空闲时间执行增量 GC（10:49 - 11:32）"></a>优化 2：Idle GC —— 利用帧空闲时间执行增量 GC（10:49 - 11:32）</h4><ul>
+<li><strong>核心思路</strong>：计算 GameThread 每帧实际耗时，若低于目标帧预算（30fps 为 <code>33ms</code>，60fps 为 <code>16.6ms</code>），则利用剩余空闲时间主动做增量 GC。</li>
+<li><strong>实现方式</strong>：在 UE 主循环中通过计算出的 <code>WaitTime</code> 判断是否存在空闲时间，将 Idle Time 通过 V8 接口 <strong><code>Isolate::IdleNotificationDeadline</code></strong> 通知 V8 执行增量 GC。</li>
+</ul>
+<h4 id="优化-3：GC-调度策略优化-——-主动触发平摊卡顿（11-33-12-33）"><a href="#优化-3：GC-调度策略优化-——-主动触发平摊卡顿（11-33-12-33）" class="headerlink" title="优化 3：GC 调度策略优化 —— 主动触发平摊卡顿（11:33 - 12:33）"></a>优化 3：GC 调度策略优化 —— 主动触发平摊卡顿（11:33 - 12:33）</h4><ul>
+<li><strong>背景矛盾</strong>：V8 默认 GC 触发条件为（1）分配新对象且堆内存不足、（2）达到内存使用量阈值、（3）内存增长过快/分配速率达阈值。V8 的首要目标是保证内存可控与宿主不 Crash，而游戏在此基础上存在 <strong>强实时性（30fps/60fps）</strong> 要求，等 V8 自主触发时积压垃圾往往过大。</li>
+<li><strong>核心策略</strong>：<ul>
+<li>不等 V8 自行决定，主动触发强制 GC（Parallel GC）；</li>
+<li><strong>根据新增的被 JS 引用的 <code>UObject</code> 对象数量</strong> 来决定是否主动 GC；</li>
+<li>阈值为可配置参数，鸣潮实测在新增 <strong>3000 ~ 4000 个对象</strong> 左右触发一次效果较好。</li>
+</ul>
+</li>
+</ul>
+<h4 id="优化-4：PuerTS-GC-Callback（Weak-Callback）优化（12-34-14-20）"><a href="#优化-4：PuerTS-GC-Callback（Weak-Callback）优化（12-34-14-20）" class="headerlink" title="优化 4：PuerTS GC Callback（Weak Callback）优化（12:34 - 14:20）"></a>优化 4：PuerTS GC Callback（Weak Callback）优化（12:34 - 14:20）</h4><ul>
+<li><strong>关键定位</strong>：对比 <code>GC STW 总时间</code> 与 <code>Weak global Handles</code> 曲线，发现两者高度重合——<strong>约 90% 的 GC 暂停时间实际消耗在 Weak Callback</strong>。</li>
+<li><strong>根因分析</strong>：<ul>
+<li>Weak Callback 负责在 V8 回收 JS 对象时通知 UE/PuerTS 结束对应生命周期引用。</li>
+<li>进一步 Profiling 发现，最耗时的操作是对 PuerTS 对象映射表（<code>ClassToTemplateMap</code>、<code>TypeReflectionMap</code>、<code>ObjectMap</code>、<code>GeneratedObjectMap</code>、<code>StructMap</code>）的<strong>查找与删除</strong>。</li>
+<li>原实现使用 <code>std::map</code>（复杂度 <code>O(log n)</code>）：若当前活跃对象 50,000 个、单次 GC 回收 10,000 个，一次 GC 约产生 <code>log2(50000 + 10000) * 10000 ≈ 16万次</code> 比较与跳转。</li>
+</ul>
+</li>
+<li><strong>解决方案</strong>：将 <code>std::map</code> 替换为 **<code>std::unordered_map</code>**（演讲 PPT 备注：新版 PuerTS 官方也已改用 UE 的 <code>TMap</code> 替代 <code>std::map</code>）。</li>
+</ul>
+<h3 id="2-4-优化前后效果对比（14-21）"><a href="#2-4-优化前后效果对比（14-21）" class="headerlink" title="2.4 优化前后效果对比（14:21）"></a>2.4 优化前后效果对比（14:21）</h3><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="center">优化前</th>
+<th align="center">优化后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>GC 峰值耗时</strong></td>
+<td align="center"><code>66.9ms</code></td>
+<td align="center"><code>8ms</code></td>
+</tr>
+<tr>
+<td align="left"><strong>大次 GC 均值</strong></td>
+<td align="center"><code>&gt;90ms</code></td>
+<td align="center"><code>3ms</code></td>
+</tr>
+<tr>
+<td align="left"><strong>每帧平均 GC 耗时</strong></td>
+<td align="center"><code>0.7ms</code></td>
+<td align="center"><code>0.33ms</code></td>
+</tr>
+</tbody></table>
+<h3 id="2-5-GC-优化后续计划（14-37）"><a href="#2-5-GC-优化后续计划（14-37）" class="headerlink" title="2.5 GC 优化后续计划（14:37）"></a>2.5 GC 优化后续计划（14:37）</h3><ul>
+<li>让 PuerTS 与 V8 支持 <strong>Inline Structure</strong>：将 <code>Vector3</code>、<code>Quat</code>、<code>Matrix</code> 等高频轻量 Struct 实现为语言内置类型，在 UE 与 JS 间直接<strong>值传递</strong>而非导出成引用对象，从而在 GC 时<strong>不再触发 Weak Callback</strong>，也无需在映射表中维护引用。</li>
+</ul>
+<hr>
+<h2 id="三、游戏启动速度优化（V8-amp-PuerTS）（15-10-20-39）"><a href="#三、游戏启动速度优化（V8-amp-PuerTS）（15-10-20-39）" class="headerlink" title="三、游戏启动速度优化（V8 &amp; PuerTS）（15:10 - 20:39）"></a>三、游戏启动速度优化（V8 &amp; PuerTS）（15:10 - 20:39）</h2><h3 id="3-1-JS-Code-Caching（15-28-17-49）"><a href="#3-1-JS-Code-Caching（15-28-17-49）" class="headerlink" title="3.1 JS Code Caching（15:28 - 17:49）"></a>3.1 JS Code Caching（15:28 - 17:49）</h3><ul>
+<li><strong>背景</strong>：JS 的 Parse 与 Compile 通常占执行总耗时的 10%~30%。Code Caching 可近似理解为 V8 版本的 IR/ByteCode，以源码为 Key 存入 HashTable。</li>
+<li><strong>策略简化</strong>：Chrome 原生为三步（<code>Cold Run</code> 编译 → <code>Warm Run</code> 再次编译并序列化 → <code>Hot Run</code> 反序列化）；鸣潮针对游戏场景简化为<strong>两步</strong>：<ol>
+<li><strong>Cold Run</strong>：首次加载新 JS 文件时，V8 编译生成 Code Caching 并直接存盘；</li>
+<li><strong>Hot Run</strong>：第二次使用时直接从缓存/文件读取 Code Caching，跳过 Parse 与 Compile。</li>
+</ol>
+</li>
+<li><strong>优化效果</strong>：<code>EvalScript</code> 时间从 **<code>763ms</code> 下降到 <code>460ms</code>**。</li>
+<li><strong>已知局限</strong>：<ol>
+<li>对小文件收益很小；</li>
+<li>V8 Code Caching 并非完整意义的 ByteCode/IR，特定情况下会<strong>回源读取源代码</strong>，因此必须<strong>与源代码一同发布</strong>，无法单独用于代码加密。</li>
+</ol>
+</li>
+</ul>
+<h3 id="3-2-脚本加载优化（LoadModule-优化）（17-50-20-39）"><a href="#3-2-脚本加载优化（LoadModule-优化）（17-50-20-39）" class="headerlink" title="3.2 脚本加载优化（LoadModule 优化）（17:50 - 20:39）"></a>3.2 脚本加载优化（<code>LoadModule</code> 优化）（17:50 - 20:39）</h3><p>此项是启动速度优化中收益最大的一块，主要解决了 C++ 与 JS 两侧的两个瓶颈：</p>
+<ol>
+<li><strong>C++ 侧消除冗余字符串转码（<code>FJsEnvImpl::LoadModule</code>）</strong><ul>
+<li>原实现存在 4 步冗余编码转换链路：<ol>
+<li><code>UTF-8 -&gt; UTF-16</code>（<code>FFileHelper::BufferToString</code> 转成 UE <code>FString</code>）；</li>
+<li>拼接包名/路径与 JS 源码（<code>FString::Printf</code>）；</li>
+<li><code>UTF-16 -&gt; UTF-8</code>（<code>TCHAR_TO_UTF8</code>）；</li>
+<li><code>UTF-8 -&gt; V8String</code>。</li>
+</ol>
+</li>
+<li><strong>优化</strong>：重构 <code>LoadModule</code>，消除中间无意义的 UTF-8 ↔ UTF-16 反复转码。</li>
+</ul>
+</li>
+<li><strong>JS 侧扩展 Module Cache 作用域</strong><ul>
+<li>原 PuerTS <code>require</code> 内的 <code>LocalModuleCache</code> 仅在单次 <code>require</code> 调用链内生效，跨文件加载时无法命中。</li>
+<li><strong>优化</strong>：将 <code>LocalModuleCache</code> 改造为 <strong>Global Module Cache</strong>，对启动期间加载的所有模块生效。</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li><strong>优化效果</strong>：PC 平台游戏启动加载脚本耗时从 <strong>25 秒</strong> 下降到 <strong>1 秒以内</strong>（演讲口述实测约 <strong>0.3 ~ 0.4 秒</strong>）。</li>
+</ul>
+<hr>
+<h2 id="四、TS-框架工程化完善（PuerTS-扩展）（20-40-28-24）"><a href="#四、TS-框架工程化完善（PuerTS-扩展）（20-40-28-24）" class="headerlink" title="四、TS 框架工程化完善（PuerTS 扩展）（20:40 - 28:24）"></a>四、TS 框架工程化完善（PuerTS 扩展）（20:40 - 28:24）</h2><h3 id="4-1-跨语言对象生命周期管理与典型踩坑（21-43-23-03）"><a href="#4-1-跨语言对象生命周期管理与典型踩坑（21-43-23-03）" class="headerlink" title="4.1 跨语言对象生命周期管理与典型踩坑（21:43 - 23:03）"></a>4.1 跨语言对象生命周期管理与典型踩坑（21:43 - 23:03）</h3><p>UE <code>UObject</code> ↔ <code>PuerTS: ObjectMap</code> ↔ <code>V8: JS Object</code> 之间存在三种持有模式（JS 持有 UObject、UObject 持有 JS、两者组合）。团队在实际项目中遇到过 30~40 类相关问题，PPT 列举了以下 8 个典型问题：</p>
+<ol>
+<li>开着蓝图编辑器切换场景 → JS 环境重置 → Dump Crash；</li>
+<li>子蓝图继承父蓝图时，加载子蓝图导致父蓝图被重新 Binding，TS 中使用 <code>StaticClass</code> 导致 Crash；</li>
+<li>蓝图 CDO 初始化未完成时导出对象赋值问题；</li>
+<li>未处理 <code>UObject</code> 多线程 GC 时的 <code>ObjectMap</code> 问题；</li>
+<li>加载的蓝图无更新但依然重新 Binding，导致运行时崩溃；</li>
+<li>V8 运行堆栈太小导致蓝图 Binding 失败；</li>
+<li>蓝图循环依赖会 CrashDump 但错误信息不足；</li>
+<li>TS 继承 <code>UObject</code> 类修改大小写后重新生成蓝图，会残留修改前的大小写，手机包因文件系统大小写敏感崩溃。</li>
+</ol>
+<h3 id="4-2-通用脚本-Wrapper-必备模块与-PuerTS-扩展（23-04-27-35）"><a href="#4-2-通用脚本-Wrapper-必备模块与-PuerTS-扩展（23-04-27-35）" class="headerlink" title="4.2 通用脚本 Wrapper 必备模块与 PuerTS 扩展（23:04 - 27:35）"></a>4.2 通用脚本 Wrapper 必备模块与 PuerTS 扩展（23:04 - 27:35）</h3><ol>
+<li><strong>统一 V8 和 UE 的内存分配机制</strong><ul>
+<li>定制 V8 Platform 与 Allocator：<ul>
+<li><code>JSPageAllocator</code> 继承 <code>v8::PageAllocator</code>；</li>
+<li><code>JSArrayBufferAllocator</code> 继承 <code>v8::ArrayBuffer::Allocator</code>，内部接入 UE <code>FMalloc</code> 与 LLM（如 <code>LLM_SCOPE</code> / <code>LLM_IF_ENABLED</code>）。</li>
+</ul>
+</li>
+<li>收益：可直接通过 UE 既有内存分析体系统一排查 V8 内存占用。</li>
+</ul>
+</li>
+<li><strong>JS Crash Dump Stack 获取</strong><ul>
+<li>在崩溃回调中调用 <code>FJsEnvImpl::CurrentStackTrace()</code>（底层调用 <code>v8::StackTrace::CurrentStackTrace(Isolate, 50, v8::StackTrace::kDetailed)</code>）将当前 JS 堆栈写入 Log。</li>
+<li><em>注意点</em>：必须限制抓取栈层数（如 50），避免崩溃阶段系统可用时间与内存极度受限时触发二次崩溃导致无日志输出。</li>
+</ul>
+</li>
+<li><strong>日志统一输出到引擎侧</strong><ul>
+<li>将 <code>console.log</code> 及 V8 内部 Log 统一重定向至 UE 日志体系。</li>
+</ul>
+</li>
+<li><strong>远程真机 HotReload / 动态脚本注入</strong><ul>
+<li>支撑移动/主机真机调试时的脚本热更与动态注入。</li>
+</ul>
+</li>
+<li><strong>统一性能 Profiler 到 UE Stat 中</strong><ul>
+<li>解决 Chrome DevTools 与 UE Stat 割裂、无法从 C++ 掉帧堆栈直接定位对应 JS 热点的问题。</li>
+<li>鸣潮通过在 JS 侧打点 UE Stat 的方式，实现在同一份 Stat 调用栈中穿透查看 C++ 与 JS 耗时（演讲提到也可以通过修改 DevTools 实现更通用但成本更高的方案）。</li>
+</ul>
+</li>
+<li><strong>代码打包混淆与两级 SourceMap 还原</strong><ul>
+<li>构建管线：<code>Source*.ts</code> –(<code>tsc</code>)–&gt; <code>Source*.js</code> –(<code>Pack &amp; JS Obfuscator</code>)–&gt; <code>Final.js</code>。</li>
+<li>配套维护两级映射：<code>SourceMapping 0 (TS -&gt; JS)</code> 与 <code>SourceMapping 1 (JS -&gt; Final.js)</code>，兼顾发布代码安全与线上崩溃精准还原到 TS 原始文件与行号。</li>
+</ul>
+</li>
+</ol>
+<h3 id="4-3-其他架构减负实践（27-35-28-24）"><a href="#4-3-其他架构减负实践（27-35-28-24）" class="headerlink" title="4.3 其他架构减负实践（27:35 - 28:24）"></a>4.3 其他架构减负实践（27:35 - 28:24）</h3><ul>
+<li><strong>Bp 2 TS Translator</strong>：将蓝图编译转换为 TypeScript 的工具链；</li>
+<li><strong>Event / Tick 集中分发</strong>：原则上尽量隔离 JS 与 UE、减少跨语言交互频次（如 UE 侧仅统一 Tick 一次，JS 内部自行分发所有业务 Tick）；</li>
+<li><strong>分离 UE Component 与 TS Component</strong>：保证逻辑代码独立完整性，便于客户端与服务端之间或跨引擎移植。</li>
+</ul>
+<hr>
+<h2 id="五、未来展望（28-25-29-25）"><a href="#五、未来展望（28-25-29-25）" class="headerlink" title="五、未来展望（28:25 - 29:25）"></a>五、未来展望（28:25 - 29:25）</h2><ol>
+<li><strong><code>FString</code> / <code>FName</code> / <code>FText</code> 池化</strong>：消除跨语言传参时每次在 UE <code>UTF-16</code>、<code>UTF-8</code>、<code>V8String</code> 之间的重复创建与转码；</li>
+<li><strong>进一步完善远程真机 Hot Reload / 动态注入支持</strong>；</li>
+<li><strong>启用 Custom Snapshot</strong>：将 V8 Snapshot 从 V8 系统库扩充到项目底层框架库，进一步压缩启动耗时；</li>
+<li><strong>解除 Code Caching 回源限制，实现 IR 加密</strong>（改动量较大，但主讲人认为对上线安全最为关键）。</li>
+</ol>
+<hr>
+<h2 id="六、后续项目-V8-优化参考核查清单（待验证）"><a href="#六、后续项目-V8-优化参考核查清单（待验证）" class="headerlink" title="六、后续项目 V8 优化参考核查清单（待验证）"></a>六、后续项目 V8 优化参考核查清单（待验证）</h2><blockquote>
+<p>注：以下条目仅基于本视频实践整理，<strong>尚未对当前项目代码做任何实际核查</strong>，可作为下一阶段摸底本项目的检查入口：</p>
+</blockquote>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>PuerTS 与 V8 版本基线</strong>：核查当前项目集成的 PuerTS / V8 版本及编译选项（是否已包含 <code>TMap</code> 替代 <code>std::map</code>、<code>LoadModule</code> 转码与模块缓存优化等上游改进）。</li>
+<li><input disabled="" type="checkbox"> <strong>GC 调度现状</strong>：核查是否接入 <code>Isolate::IdleNotificationDeadline</code>（Idle GC），以及是否存在按新增 JS 引用 <code>UObject</code> 数或帧预算主动调度 GC 的机制。</li>
+<li><input disabled="" type="checkbox"> <strong>Weak Callback 与跨语言高频对象</strong>：Profile 确认 GC STW 中 Weak Callback 占比，排查高频 <code>FVector</code> / <code>FRotator</code> / <code>FTransform</code> / <code>FString</code> / <code>FName</code> 跨语言传参与临时对象创建。</li>
+<li><input disabled="" type="checkbox"> <strong>Tick / Event 跨语言边界</strong>：检查当前业务 Tick 与事件回调是否已在 TS 侧集中分发，还是分散在大量 UE→JS 独立回调中。</li>
+<li><input disabled="" type="checkbox"> <strong>启动耗时拆解</strong>：测量当前脚本加载（<code>LoadModule</code> I/O 与转码）和解析编译（<code>EvalScript</code> / Code Caching / Snapshot）各阶段耗时。</li>
+<li><input disabled="" type="checkbox"> <strong>工程化可观测性</strong>：核查 V8 内存是否已接入 UE <code>FMalloc</code> / LLM、Crash 时是否能抓全 JS 堆栈、JS 热点是否已打通 UE Stat / Unreal Insights。</li>
+</ul>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2026-12-01</span>
+            
+                <span>该篇文章被 Jossy Zhang</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/UE/'>
+                            UE
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/%E7%AC%94%E8%AE%B0/'>
+                            笔记
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/xiaodou/">「小豆邀请码接力站」产品介绍</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+
+     
+</div>
+
+
+
+
+                    
+
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2024 China 
+
+            
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🌊看过大海的人不会忘记海的广阔🌊</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        wrapEmojis('.paper');
+    });
+</script>
