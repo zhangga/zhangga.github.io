@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="784" viewBox="0 0 400 784" role="img" aria-labelledby="title">
+  <title id="title">按 Host 合并请求，IPv4 直接跳过 DNS，域名独立解析后交给非阻塞 UDP Worker</title>
+  <metadata><![CDATA[
+flowchart TD
+    A["业务层并发发起多条 PingUdpServers 请求"] --> B["EchoQueue 按小写 Host 归组去重"]
+    B --> C{"是否为 IPv4 字面量"}
+    C -- "是" --> D["直接跳过 DNS"]
+    C -- "否" --> E["每个唯一 Host 启动 1 个后台异步任务"]
+    E --> F["主机端创建独立临时内存池与 Resolver，解析后立即销毁"]
+    D --> G["Tick 中收集已就绪 IP"]
+    F --> G
+    G --> H["按 Host 与超时合并提交到批量非阻塞 UDP Worker"]
+    H --> I["逐条回调原有结果结构，支持主动 Cancel 与退出排空"]
+  ]]></metadata>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#62788c"/>
+    </marker>
+    <style>
+      text { font: 17px Arial, "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #1c334a; }
+      g rect, g path { fill: #fff; stroke: #afbfcc; stroke-width: 1.25; }
+      .start rect { fill: #254967; stroke: #254967; }
+      .start text { fill: #fff; font-weight: 600; }
+      .fix rect { fill: #e6f6f3; stroke: #469b92; }
+      .fix text { fill: #095e59; }
+      .question path { fill: #e7f0fc; stroke: #557faa; }
+      .branch text, .question text { fill: #244c76; font-weight: 600; }
+      .arrow, .join { stroke: #62788c; stroke-width: 1.6; fill: none; }
+      .arrow { marker-end: url(#tip); }
+    </style>
+  </defs>
+  <rect width="400" height="784" fill="#f5f8fa" rx="10"/>
+  <g class="start"><rect x="18" y="15" width="364" height="44" rx="7"/><text x="200" y="43">业务层并发发起多条 PingUdpServers 请求</text></g>
+  <path class="arrow" d="M200 59 V79"/>
+  <g class="fix"><rect x="18" y="83" width="364" height="44" rx="7"/><text x="200" y="111">EchoQueue 按小写 Host 归组去重</text></g>
+  <path class="arrow" d="M200 127 V147"/>
+  <g class="question"><path d="M200 151 L352 195 L200 239 L48 195 Z"/><text x="200" y="201">是否为 IPv4 字面量</text></g>
+  <path class="arrow" d="M124 217 V252 H84 V283"/>
+  <path class="arrow" d="M276 217 V252 H282 V283"/>
+  <g class="branch"><text x="62" y="271">是</text><text x="305" y="271">否</text></g>
+  <g class="fix"><rect x="18" y="287" width="132" height="70" rx="7"/><text x="84" y="328">直接跳过 DNS</text></g>
+  <g><rect x="182" y="287" width="200" height="70" rx="7"/><text x="282" y="316.5">每个唯一 Host 启动</text><text x="282" y="339.5">1 个后台异步任务</text></g>
+  <path class="arrow" d="M282 357 V377"/>
+  <g class="fix"><rect x="182" y="381" width="200" height="110" rx="7"/><text x="282" y="419">主机端创建独立临时</text><text x="282" y="442">内存池与 Resolver，</text><text x="282" y="465">解析后立即销毁</text></g>
+  <path class="arrow" d="M84 357 V515 H200 V537"/>
+  <path class="join" d="M282 491 V515 H200"/>
+  <g><rect x="18" y="541" width="364" height="44" rx="7"/><text x="200" y="569">Tick 中收集已就绪 IP</text></g>
+  <path class="arrow" d="M200 585 V605"/>
+  <g class="fix"><rect x="18" y="609" width="364" height="68" rx="7"/><text x="200" y="637.5">按 Host 与超时合并提交到</text><text x="200" y="660.5">批量非阻塞 UDP Worker</text></g>
+  <path class="arrow" d="M200 677 V697"/>
+  <g><rect x="18" y="701" width="364" height="68" rx="7"/><text x="200" y="729.5">逐条回调原有结果结构，</text><text x="200" y="752.5">支持主动 Cancel 与退出排空</text></g>
+</svg>
