@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="826" viewBox="0 0 400 826" role="img" aria-labelledby="title">
+  <title id="title">并发 UDP 探测争用同一个 DNS Resolver，导致战区延迟被置为 -1，匹配被拦截</title>
+  <metadata><![CDATA[
+flowchart TD
+    A["打开选关界面"] --> B["全战区立即刷新延迟"]
+    B --> C["多战区 x 双链路(直连+加速) x 5次并发"]
+    C --> D["调用引擎 FUDPPing::UDPEcho"]
+    D --> E["大量任务并发进入 GThreadPool"]
+    E --> F["每个任务无条件调用 GetHostByName / GetAddressInfo"]
+    F --> G["主机平台 SocketSubsystem 无锁共用唯一 Resolver 句柄"]
+    G --> H["并发重入触发底层忙错误"]
+    H --> I["大量返回 EIcmpResponseStatus::Unresolvable"]
+    I --> J["战区汇总延迟置为 -1"]
+    J --> K["UI 显示“无法连接”，匹配准入校验阻断"]
+  ]]></metadata>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#62788c"/>
+    </marker>
+    <style>
+      text { font: 17px Arial, "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #1c334a; }
+      g rect, g path { fill: #fff; stroke: #afbfcc; stroke-width: 1.25; }
+      .start rect { fill: #254967; stroke: #254967; }
+      .start text { fill: #fff; font-weight: 600; }
+      .failure rect { fill: #fff0eb; stroke: #cb6756; }
+      .failure text { fill: #922f23; font-weight: 600; }
+      .arrow, .join { stroke: #62788c; stroke-width: 1.6; fill: none; }
+      .arrow { marker-end: url(#tip); }
+    </style>
+  </defs>
+  <rect width="400" height="826" fill="#f5f8fa" rx="10"/>
+  <g class="start"><rect x="18" y="15" width="364" height="44" rx="7"/><text x="200" y="43">打开选关界面</text></g>
+  <path class="arrow" d="M200 59 V79"/>
+  <g><rect x="18" y="83" width="364" height="44" rx="7"/><text x="200" y="111">全战区立即刷新延迟</text></g>
+  <path class="arrow" d="M200 127 V147"/>
+  <g><rect x="18" y="151" width="364" height="44" rx="7"/><text x="200" y="179">多战区 × 双链路（直连 + 加速）× 5 次并发</text></g>
+  <path class="arrow" d="M200 195 V215"/>
+  <g><rect x="18" y="219" width="364" height="44" rx="7"/><text x="200" y="247">调用引擎 FUDPPing::UDPEcho</text></g>
+  <path class="arrow" d="M200 263 V283"/>
+  <g><rect x="18" y="287" width="364" height="44" rx="7"/><text x="200" y="315">大量任务并发进入 GThreadPool</text></g>
+  <path class="arrow" d="M200 331 V351"/>
+  <g><rect x="18" y="355" width="364" height="68" rx="7"/><text x="200" y="383.5">每个任务无条件调用</text><text x="200" y="406.5">GetHostByName / GetAddressInfo</text></g>
+  <path class="arrow" d="M200 423 V443"/>
+  <g class="failure"><rect x="18" y="447" width="364" height="68" rx="7"/><text x="200" y="475.5">主机平台 SocketSubsystem</text><text x="200" y="498.5">无锁共用唯一 Resolver 句柄</text></g>
+  <path class="arrow" d="M200 515 V535"/>
+  <g><rect x="18" y="539" width="364" height="44" rx="7"/><text x="200" y="567">并发重入触发底层忙错误</text></g>
+  <path class="arrow" d="M200 583 V603"/>
+  <g><rect x="18" y="607" width="364" height="68" rx="7"/><text x="200" y="635.5">大量返回</text><text x="200" y="658.5">EIcmpResponseStatus::Unresolvable</text></g>
+  <path class="arrow" d="M200 675 V695"/>
+  <g><rect x="18" y="699" width="364" height="44" rx="7"/><text x="200" y="727">战区汇总延迟置为 -1</text></g>
+  <path class="arrow" d="M200 743 V763"/>
+  <g class="failure"><rect x="18" y="767" width="364" height="44" rx="7"/><text x="200" y="795">UI 显示“无法连接”，匹配准入校验阻断</text></g>
+</svg>

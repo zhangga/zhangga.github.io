@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="从 HomeAgent 到 CyberStar，我对 AI 的理解发生了哪些变化？" />
+    <meta name="hexo-theme-A4" content="v1.9.9" />
+    <link rel="alternate icon" type="image/webp" href="https://github.com/zhangga/picx-images-hosting/raw/master/vx.szcca276h.webp">
+    <title>张嘎</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+    <link rel='stylesheet' href='https://chinese-fonts-cdn.deno.dev/packages/lxgwwenkai/dist/LXGWWenKai-Regular/result.css' /> 
+<meta name="generator" content="Hexo 5.4.2"></head>
+    
+    
+
+    
+    
+
+
+
+    
+
+    
+    
+
+
+
+
+    
+    
+
+
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            
+                <div class="left-toc-container">
+                    <nav id="toc" class="bs-docs-sidebar"></nav>
+                </div>
+            
+        
+        <div class="paper">
+
+            
+
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://github.com/zhangga/picx-images-hosting/raw/master/vx.szcca276h.webp" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">张嘎</a> 
+            <span class="description">游戏技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/index/">首页</a></li>
+            
+        
+            
+                <li><a href="/list/">文章</a></li>
+            
+        
+            
+                <li><a href="/about/">关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">分类</a></li>
+            
+        
+    </ul>
+</div>
+
+                    
+                    
+
+                    
+                    
+
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    从 HomeAgent 到 CyberStar，我对 AI 的理解发生了哪些变化？
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2026-12-23</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：4.5k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：15分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%80%E3%80%81%E6%9C%80%E5%BC%80%E5%A7%8B%EF%BC%8C%E6%88%91%E5%B8%8C%E6%9C%9B-AI-%E8%83%BD%E5%A4%9F%E7%9F%A5%E9%81%93%E6%9B%B4%E5%A4%9A"><span class="post-toc-text">一、最开始，我希望 AI 能够知道更多</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BA%8C%E3%80%81%E5%90%8E%E6%9D%A5%EF%BC%8C%E6%88%91%E5%8F%91%E7%8E%B0%E7%9F%A5%E8%AF%86%E7%9A%84%E7%A7%AF%E7%B4%AF%E8%BF%9C%E6%AF%94%E6%83%B3%E8%B1%A1%E4%B8%AD%E5%A4%8D%E6%9D%82"><span class="post-toc-text">二、后来，我发现知识的积累远比想象中复杂</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%89%E3%80%81%E5%86%8D%E5%90%8E%E6%9D%A5%EF%BC%8C%E6%88%91%E5%B8%8C%E6%9C%9B-AI-%E8%83%BD%E7%9C%9F%E6%AD%A3%E5%B8%AE%E6%88%91%E5%81%9A%E4%BA%8B"><span class="post-toc-text">三、再后来，我希望 AI 能真正帮我做事</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%9B%9B%E3%80%81CyberStar-%E7%9A%84%E5%87%BA%E7%8E%B0%EF%BC%8C%E8%AE%A9%E6%88%91%E5%BC%80%E5%A7%8B%E9%87%8D%E6%96%B0%E6%80%9D%E8%80%83%E4%B8%AA%E4%BA%BA-AI-%E5%8A%A9%E6%89%8B"><span class="post-toc-text">四、CyberStar 的出现，让我开始重新思考个人 AI 助手</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%AE%83%E8%83%BD%E4%B8%8D%E8%83%BD%E5%B8%AE%E6%88%91%E5%9B%9E%E5%A4%8D%E6%B6%88%E6%81%AF%EF%BC%9F"><span class="post-toc-text">它能不能帮我回复消息？</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%AE%83%E8%83%BD%E4%B8%8D%E8%83%BD%E8%AE%B0%E4%BD%8F%E6%88%91%E7%AD%94%E5%BA%94%E5%88%AB%E4%BA%BA%E7%9A%84%E4%BA%8B%E6%83%85%EF%BC%9F"><span class="post-toc-text">它能不能记住我答应别人的事情？</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%AE%83%E8%83%BD%E4%B8%8D%E8%83%BD%E8%AE%B0%E4%BD%8F%E5%88%AB%E4%BA%BA%E7%AD%94%E5%BA%94%E6%88%91%E7%9A%84%E4%BA%8B%E6%83%85%EF%BC%9F"><span class="post-toc-text">它能不能记住别人答应我的事情？</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%AE%83%E8%83%BD%E4%B8%8D%E8%83%BD%E7%BB%93%E5%90%88%E6%88%91%E7%9A%84%E5%AE%9E%E9%99%85%E5%B7%A5%E4%BD%9C%E6%9D%A5%E7%90%86%E8%A7%A3%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="post-toc-text">它能不能结合我的实际工作来理解问题？</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BA%94%E3%80%81%E6%88%91%E5%BC%80%E5%A7%8B%E7%90%86%E8%A7%A3%EF%BC%8C%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86%E7%9A%84%E6%9C%80%E7%BB%88%E7%9B%AE%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88"><span class="post-toc-text">五、我开始理解，知识管理的最终目的是什么</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%85%AD%E3%80%81%E6%88%91%E5%AF%B9%E7%90%86%E6%83%B3%E4%B8%AD-AI-%E7%9A%84%E6%9C%9F%E5%BE%85%EF%BC%8C%E4%B9%9F%E5%9C%A8%E9%80%90%E6%B8%90%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96"><span class="post-toc-text">六、我对理想中 AI 的期待，也在逐渐发生变化</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%83%E3%80%81%E5%B1%95%E6%9C%9B%E6%9C%AA%E6%9D%A5%EF%BC%8CAI-%E7%9A%84%E5%8F%91%E5%B1%95%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%E5%80%BC%E5%BE%97%E6%88%91%E4%BB%AC%E5%85%B3%E6%B3%A8%EF%BC%9F"><span class="post-toc-text">七、展望未来，AI 的发展还有哪些值得我们关注？</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#1-%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%88Memory%EF%BC%89"><span class="post-toc-text">1. 长期记忆（Memory）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%EF%BC%88Context-Engineering%EF%BC%89"><span class="post-toc-text">2. 上下文工程（Context Engineering）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#3-%E6%81%B0%E5%88%B0%E5%A5%BD%E5%A4%84%E7%9A%84%E4%B8%BB%E5%8A%A8%E6%80%A7%EF%BC%88Proactive-AI%EF%BC%89"><span class="post-toc-text">3. 恰到好处的主动性（Proactive AI）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#4-%E4%BB%8E%E7%9C%9F%E5%AE%9E%E7%BB%8F%E5%8E%86%E4%B8%AD%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0%EF%BC%88Continuous-Learning%EF%BC%89"><span class="post-toc-text">4. 从真实经历中持续学习（Continuous Learning）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#5-%E4%B8%AA%E4%BA%BA-AI-%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%EF%BC%88Personal-AI-Infrastructure%EF%BC%89"><span class="post-toc-text">5. 个人 AI 基础设施（Personal AI Infrastructure）</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%85%AB%E3%80%81%E6%9C%80%E5%90%8E%EF%BC%8C%E8%81%8A%E8%81%8A%E6%88%91%E5%AF%B9-AI-%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%B8%80%E7%82%B9%E6%83%B3%E8%B1%A1"><span class="post-toc-text">八、最后，聊聊我对 AI 未来的一点想象</span></a></li></ol>
+            
+        
+        <div class=".article-gallery"><p><a target="_blank" rel="noopener" href="https://github.com/zhangga/picx-images-hosting/raw/master/01-cover.7d1a2f.png" title="一本打开的书，书页在暮色中逐渐折成纸鸟，飞向窗边工作的开发者" class="gallery-item" style="box-shadow: none;"> <img src="https://github.com/zhangga/picx-images-hosting/raw/master/01-cover.7d1a2f.png" alt="一本打开的书，书页在暮色中逐渐折成纸鸟，飞向窗边工作的开发者"></a></p>
+<p>过去半年，我陆续做了两个 AI 产品。</p>
+<p>一个叫 <strong>HomeAgent</strong>，一个叫 <strong>CyberStar</strong>。</p>
+<p>最近回过头来看这两个项目，我突然发现，CyberStar 已经实现了不少我当初对 HomeAgent 的期待。有些事情，它甚至做得更顺手。</p>
+<p>很有意思的是，两个项目的出发点完全不同。</p>
+<p>今年 7 月，HomeAgent 最初的名字叫 <strong>HomeBrain</strong>。我希望给自己、团队和家庭构建一个能够持续积累知识的 AI 大脑。</p>
+<p>到了 12 月，CyberStar 最初的名字叫 <strong>Nudge</strong>，意思是轻轻提醒一下。它最早解决的需求非常简单，帮我留意那些可能错过的重要消息。</p>
+<p>一个想着如何让 AI 记住更多东西，一个想着如何让 AI 在合适的时候提醒我一下。</p>
+<p>这两个名字，恰好记录了过去几个月，我对 AI 的使用方式和未来形态的一些思考与变化。</p>
+<h2 id="一、最开始，我希望-AI-能够知道更多"><a href="#一、最开始，我希望-AI-能够知道更多" class="headerlink" title="一、最开始，我希望 AI 能够知道更多"></a>一、最开始，我希望 AI 能够知道更多</h2><p>刚开始深度使用 AI 的时候，我最大的感受就是，AI 知道很多东西，却对我知之甚少。</p>
+<p>它可以解释复杂的技术原理，可以写代码，可以分析各种问题。可一聊到我手头的工作，很多事情就得从头讲起。</p>
+<ul>
+<li>我正在负责哪些项目？</li>
+<li>我们团队之前做过哪些决策？</li>
+<li>某个技术方案为什么最终被放弃了？</li>
+<li>我们曾经踩过哪些坑？</li>
+<li>我最近在学习什么，又有哪些长期计划？</li>
+</ul>
+<p>每次遇到一个具体问题，我都要花不少时间介绍背景、寻找资料、整理上下文。</p>
+<p>有时候，给 AI 准备问题所花费的时间，甚至超过了它解决问题的时间。</p>
+<p>于是我开始思考，既然 AI 已经具备了这么强的理解和推理能力，为什么不能让它长期积累与我有关的知识？</p>
+<p>这就是 HomeAgent 最初的由来。</p>
+<p>我希望它能够常驻在飞书里，收集日常分享的文章、文档、聊天记录和各种资料，在夜间自动整理、提炼，形成一个不断生长的 Wiki。以后遇到问题，就可以直接向它提问。</p>
+<p>当时我对 AI 的理想，可以用一句话概括。</p>
+<p><strong>我希望拥有一个读过我所有资料、记得我所有经验，并且随时可以交流的 AI。</strong></p>
+<h2 id="二、后来，我发现知识的积累远比想象中复杂"><a href="#二、后来，我发现知识的积累远比想象中复杂" class="headerlink" title="二、后来，我发现知识的积累远比想象中复杂"></a>二、后来，我发现知识的积累远比想象中复杂</h2><p>随着 HomeAgent 不断完善，我开始遇到一些最初没有考虑过的问题。</p>
+<p>同一件事情，在不同时间可能有不同的结论。一份技术方案经过几轮讨论，最终执行的版本可能与最初的设计完全不同。</p>
+<p>一篇文档可能已经过时，一条消息可能被撤回，一次 AI 总结也可能存在错误。</p>
+<p>如果把所有信息都交给 AI，它真的能知道哪些内容值得相信吗？</p>
+<p>于是，HomeAgent 逐渐加上了原始资料留存、知识页增量更新、引用溯源、人工纠错和证据时效提示。我还花了不少精力去解决一个看起来很小的问题。</p>
+<p><strong>当一条已经被 AI 吸收的消息被撤回后，如何让 AI 同时修正由这条消息产生的知识？</strong></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/zhangga/picx-images-hosting/raw/master/02-homeagent-knowledge.f2c6ea.png" title="HomeAgent 的知识处理流程。原始记录经 Dream 提炼为 Markdown 知识页，记录与知识页共同生成可重建的 SQLite 索引。撤回来源后，相关页面下架，剩余证据重新排队提炼。" class="gallery-item" style="box-shadow: none;"> <img src="https://github.com/zhangga/picx-images-hosting/raw/master/02-homeagent-knowledge.f2c6ea.png" alt="HomeAgent 的知识处理流程。原始记录经 Dream 提炼为 Markdown 知识页，记录与知识页共同生成可重建的 SQLite 索引。撤回来源后，相关页面下架，剩余证据重新排队提炼。"></a></p>
+<p><em>图 1　HomeAgent 如何保留原始资料、提炼知识，以及在来源撤回后重新整理。</em></p>
+<p>假设一篇技术方案引用了三次讨论，其中一条关键消息被撤回。只删掉原消息，Wiki 里可能还留着那条消息推导出来的结论。HomeAgent 会先下架受影响的知识页，再把剩余的来源重新送去提炼。</p>
+<p>这个过程让我逐渐意识到，记忆本身也需要管理。</p>
+<p>人会在不断学习的过程中修正自己的认知，遗忘不重要的信息，也会根据新的经历重新理解过去的结论。一个能够长期陪伴用户的 AI，同样需要具备这些能力。</p>
+<h2 id="三、再后来，我希望-AI-能真正帮我做事"><a href="#三、再后来，我希望-AI-能真正帮我做事" class="headerlink" title="三、再后来，我希望 AI 能真正帮我做事"></a>三、再后来，我希望 AI 能真正帮我做事</h2><p>随着 Codex、Claude Code 等工具越来越多地参与我的日常工作，我对 AI 的期待又发生了一些变化。</p>
+<p>我开始习惯把一个相对完整的目标交给 AI。比如调研一个技术方案、分析一个线上问题、修改一段代码、整理一份报告。</p>
+<p>我也开始给 HomeAgent 增加任务执行、Skills、定时任务、多 Agent 协作、任务规划、执行验收和失败后的重新规划等能力。</p>
+<p>这段时间，我关注得最多的是 Agent。</p>
+<p>如何让 AI 理解目标，如何拆解任务，如何使用工具，如何验证结果，如何在遇到问题之后继续推进。</p>
+<p>我曾经觉得，只要模型足够聪明，工具足够丰富，Agent 足够自主，就可以帮我完成越来越多的工作。</p>
+<p>但用得越多，我越发现一个容易被忽略的问题。</p>
+<p><strong>在我把一件事情交给 AI 之前，其实已经有相当多的工作被我自己完成了。</strong></p>
+<p>我需要先意识到有这件事，判断它是否重要，想起之前讨论过什么，找到相关资料，决定应该让 AI 做什么，最后再组织好语言，把任务交给它。</p>
+<p>等它做完之后，我还得记得回来检查结果，继续跟进后续的事情。</p>
+<p>AI 已经能够帮我执行很多任务了，但我自己依然需要负责记住和管理这些任务。而这恰恰占用了我大量的精力。</p>
+<h2 id="四、CyberStar-的出现，让我开始重新思考个人-AI-助手"><a href="#四、CyberStar-的出现，让我开始重新思考个人-AI-助手" class="headerlink" title="四、CyberStar 的出现，让我开始重新思考个人 AI 助手"></a>四、CyberStar 的出现，让我开始重新思考个人 AI 助手</h2><p>做 CyberStar 的初衷其实很简单。</p>
+<p>每天有大量的飞书消息、微信群消息、工作沟通和各种通知。有些消息需要立即处理，有些可以晚点看，有些看完之后还需要持续跟进。</p>
+<p>我希望有一个 AI 能够帮我过滤信息，减少打扰，同时避免遗漏重要的事情。</p>
+<p>于是有了最初的消息提醒，接着有了飞书消息副驾。</p>
+<p>很自然地，我又开始思考，如果 AI 已经能够看到这些消息，它还能做些什么？</p>
+<h3 id="它能不能帮我回复消息？"><a href="#它能不能帮我回复消息？" class="headerlink" title="它能不能帮我回复消息？"></a>它能不能帮我回复消息？</h3><p>要帮我回复，就需要了解对方是谁，我们之间是什么关系，之前聊过什么，我平时习惯用什么方式和他沟通。</p>
+<p>于是有了联系人画像、群聊画像、回复样本和表达习惯学习。</p>
+<h3 id="它能不能记住我答应别人的事情？"><a href="#它能不能记住我答应别人的事情？" class="headerlink" title="它能不能记住我答应别人的事情？"></a>它能不能记住我答应别人的事情？</h3><p>工作中很多待办，其实都隐藏在一句很普通的对话里。</p>
+<blockquote>
+<p>好的，我明天下午给你一个结论。</p>
+</blockquote>
+<p>这句话发出去之后，对方可能已经在等我的结果了。但我未必会专门打开一个待办软件，把它记录下来。</p>
+<p>于是有了承诺追踪。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/zhangga/picx-images-hosting/raw/master/03-commitments.fde514.png" title="CyberStar 从已发送的回复中提取出与林夏核对交互稿的待办，保留原话、日期和原会话入口" class="gallery-item" style="box-shadow: none;"> <img src="https://github.com/zhangga/picx-images-hosting/raw/master/03-commitments.fde514.png" alt="CyberStar 从已发送的回复中提取出与林夏核对交互稿的待办，保留原话、日期和原会话入口"></a></p>
+<p><em>图 2　CyberStar 的承诺追踪界面。随口答应的「明早一起过一遍」，成了一条可以点回原会话的待办。图中使用演示数据。</em></p>
+<h3 id="它能不能记住别人答应我的事情？"><a href="#它能不能记住别人答应我的事情？" class="headerlink" title="它能不能记住别人答应我的事情？"></a>它能不能记住别人答应我的事情？</h3><blockquote>
+<p>我下午把测试包发给你。</p>
+</blockquote>
+<p>这同样是一件需要关注的事情。如果下午没有收到，我可能需要跟进。如果收到了，还需要确认这个测试包是否符合预期。</p>
+<p>「谁在等我」和「我在等谁」，只换了几个字，第二天要做的事就完全不同。</p>
+<p>于是又有了双向承诺、交付识别和事项托管。</p>
+<h3 id="它能不能结合我的实际工作来理解问题？"><a href="#它能不能结合我的实际工作来理解问题？" class="headerlink" title="它能不能结合我的实际工作来理解问题？"></a>它能不能结合我的实际工作来理解问题？</h3><p>当同事发来一个技术问题时，AI 如果能够知道对应哪个工程、哪份设计文档、曾经发生过哪些类似问题，就可以进一步参与分析和排查。</p>
+<p>于是又有了本地工程、工程知识、历史经验、工具使用偏好，以及提供给 Codex 和 Claude Code 使用的工程上下文。</p>
+<p>做到这里，我突然发现，<strong>我又做出了一个具有知识管理能力的产品。</strong></p>
+<p>而且这一次，知识的产生和使用，都更加贴近日常工作本身。</p>
+<h2 id="五、我开始理解，知识管理的最终目的是什么"><a href="#五、我开始理解，知识管理的最终目的是什么" class="headerlink" title="五、我开始理解，知识管理的最终目的是什么"></a>五、我开始理解，知识管理的最终目的是什么</h2><p>举一个游戏研发中的例子。</p>
+<p>假设在一次活动开发过程中，我们发现客户端断线重连可能导致重复领奖。团队花了不少时间排查，最终解决了问题，也明确了以后需要遵守的设计规范。</p>
+<p>按照我最初做 HomeAgent 时的思路，我会希望 AI 把这次讨论整理成一篇知识页。几个月之后，如果有人再问起类似的问题，就可以找到当时的解决方案。</p>
+<p>这当然很有价值。但现在，我对 AI 的期待又多了一层。</p>
+<p>几个月之后，当我再次让 Codex 开发一个类似的活动系统时，我希望它在开始编码之前，就能够知道我们曾经遇到过这个问题。</p>
+<ul>
+<li>在设计方案时考虑断线重连。</li>
+<li>在编写代码时遵守已有规范。</li>
+<li>在代码审查时主动检查重复领奖的风险。</li>
+</ul>
+<p>甚至在我自己已经忘记这件事的情况下，它依然能够帮助我避免重复犯错。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/zhangga/picx-images-hosting/raw/master/04-project-context.af1596.png" title="以审查 Client 工程的 Reward.ts 为例，CyberStar 检查工程、阶段、目录及关键词，保留相关规范和重连经验，排除无关知识，再把带来源的上下文提供给代码助手。" class="gallery-item" style="box-shadow: none;"> <img src="https://github.com/zhangga/picx-images-hosting/raw/master/04-project-context.af1596.png" alt="以审查 Client 工程的 Reward.ts 为例，CyberStar 检查工程、阶段、目录及关键词，保留相关规范和重连经验，排除无关知识，再把带来源的上下文提供给代码助手。"></a></p>
+<p><em>图 3　一次代码审查会用到哪些知识？以已登记的 Client 工程和事先保存的经验为例。</em></p>
+<p>现在，我可以先把这条经验关联到具体工程，再指定它适用的目录和任务阶段。当我在 Codex 或 Claude Code 里调用 CyberStar 的上下文工具时，就能把相关的规范和经验一起带进这次任务。</p>
+<p>这里面有一个非常重要的变化。过去，我关注的是如何让 AI 帮我找到知识。现在，我更加关注如何让已有的知识参与未来的每一次决策和行动。</p>
+<p><strong>一条知识真正产生价值的时刻，是它改变了我们下一次做事情的方式。</strong></p>
+<h2 id="六、我对理想中-AI-的期待，也在逐渐发生变化"><a href="#六、我对理想中-AI-的期待，也在逐渐发生变化" class="headerlink" title="六、我对理想中 AI 的期待，也在逐渐发生变化"></a>六、我对理想中 AI 的期待，也在逐渐发生变化</h2><p>回顾过去半年，我发现自己对 AI 的期待大致经历了这样几个阶段。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>我对 AI 的期待</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一阶段</td>
+<td>遇到不懂的问题，可以随时问它</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td>能够阅读我的资料，积累我的知识</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td>能够使用工具，独立完成我交代的任务</td>
+</tr>
+<tr>
+<td>第四阶段</td>
+<td>能够理解我的工作环境、习惯和人际关系</td>
+</tr>
+<tr>
+<td>第五阶段</td>
+<td>能够主动发现需要关注的事情，持续协助我</td>
+</tr>
+<tr>
+<td>理想状态</td>
+<td>在长期相处中不断学习，与我共同成长</td>
+</tr>
+</tbody></table>
+<p>现在，我越来越希望未来的个人 AI 能够逐渐了解五类信息。</p>
+<table>
+<thead>
+<tr>
+<th>记忆</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>我是谁</strong></td>
+<td>我的经历、兴趣、偏好、性格和价值观</td>
+</tr>
+<tr>
+<td><strong>我认识谁</strong></td>
+<td>我的人际关系、沟通历史和协作方式</td>
+</tr>
+<tr>
+<td><strong>我知道什么</strong></td>
+<td>我的知识、经验、专业技能和认知</td>
+</tr>
+<tr>
+<td><strong>我正在做什么</strong></td>
+<td>我的项目、目标、计划、待办和承诺</td>
+</tr>
+<tr>
+<td><strong>我如何做事</strong></td>
+<td>我的工作流程、决策习惯、工具偏好和方法论</td>
+</tr>
+</tbody></table>
+<p>当这些信息能够长期积累，并且在合适的场景中被正确使用时，AI 才会逐渐具备个人化的能力。</p>
+<p>同样的一个大模型，经过不同用户长时间的使用，最终应该能够成长为完全不同的个人助手。</p>
+<p>这也是我对 CyberStar 更长远的期待。</p>
+<h2 id="七、展望未来，AI-的发展还有哪些值得我们关注？"><a href="#七、展望未来，AI-的发展还有哪些值得我们关注？" class="headerlink" title="七、展望未来，AI 的发展还有哪些值得我们关注？"></a>七、展望未来，AI 的发展还有哪些值得我们关注？</h2><p>大模型本身的能力当然依然非常重要。但站在一个长期使用 AI，同时也在开发 AI 产品的人的角度，我现在越来越关注下面几个方向。</p>
+<h3 id="1-长期记忆（Memory）"><a href="#1-长期记忆（Memory）" class="headerlink" title="1. 长期记忆（Memory）"></a>1. 长期记忆（Memory）</h3><p>未来的个人 AI，可能会陪伴一个人几年、十几年，甚至更长时间。</p>
+<p>哪些事情值得长期记住？哪些只是临时信息？哪些知识已经过时？哪些经验可以迁移到新的场景？哪些内容应该主动遗忘？</p>
+<p>我特别关心它如何从日常交互和任务执行中，提炼出有价值的经验。</p>
+<p>比如我临时说了一句「今天下午别打扰我」，和我说「以后每周三下午留给我写代码」，同样是减少打扰，两条记忆却应该有完全不同的有效期。</p>
+<h3 id="2-上下文工程（Context-Engineering）"><a href="#2-上下文工程（Context-Engineering）" class="headerlink" title="2. 上下文工程（Context Engineering）"></a>2. 上下文工程（Context Engineering）</h3><p>随着 AI 能够访问的资料越来越多，上下文的选择会变得越来越重要。</p>
+<p>同一个人，在回复领导消息、和朋友聊天、编写代码、处理家庭事务时，需要的背景信息完全不同。</p>
+<p>即使模型能够容纳数百万 Token 的上下文，我们依然需要考虑应该让它看到什么。</p>
+<p>我希望未来的 AI 能够根据当前目标，主动理解场景，选择相关知识，识别适用的规则，找到合适的工具。它也应该能告诉我，这次为什么引用了某条经验。</p>
+<h3 id="3-恰到好处的主动性（Proactive-AI）"><a href="#3-恰到好处的主动性（Proactive-AI）" class="headerlink" title="3. 恰到好处的主动性（Proactive AI）"></a>3. 恰到好处的主动性（Proactive AI）</h3><p>这是我个人非常期待的方向。</p>
+<p>传统的 AI 交互，大部分从用户输入一个问题开始。而未来的 AI，可能会主动注意到这些事情。</p>
+<ul>
+<li>你上周答应别人的事情，今天就要到期了。</li>
+<li>你正在处理的问题，半年前已经解决过一次。</li>
+<li>你关注的项目出现了影响交付的风险。</li>
+<li>你正在等待的结果已经有了新的进展。</li>
+<li>你最近重复做了很多次相同的操作，或许可以自动化。</li>
+</ul>
+<p>当然，主动性也需要分寸。一个每天给我发送几十条建议的 AI，可能很快就会被我关闭。</p>
+<p><strong>什么时候应该提醒，什么时候应该行动，什么时候应该保持安静，这里面同样需要智能。</strong></p>
+<h3 id="4-从真实经历中持续学习（Continuous-Learning）"><a href="#4-从真实经历中持续学习（Continuous-Learning）" class="headerlink" title="4. 从真实经历中持续学习（Continuous Learning）"></a>4. 从真实经历中持续学习（Continuous Learning）</h3><p>假设今天我和 AI 一起解决了一个很复杂的问题。整个过程中，我们尝试了几种方案，遇到了几个错误，最终找到了一个有效的解决办法。</p>
+<p>这些经历本身就是非常有价值的学习材料。</p>
+<p>我希望 AI 能够在任务结束之后，主动复盘这次经历，提炼出有价值的知识，更新已有经验，甚至改进自己的工作流程和 Skills。</p>
+<p>下一次遇到类似的问题时，它能够做得更好。</p>
+<p>即使底层模型没有发生任何变化，一个拥有半年工作经验的个人 AI，也应该比刚安装时更加好用。</p>
+<p>我非常期待 AI 能够产生这种随着使用时间不断积累的复利。</p>
+<h3 id="5-个人-AI-基础设施（Personal-AI-Infrastructure）"><a href="#5-个人-AI-基础设施（Personal-AI-Infrastructure）" class="headerlink" title="5. 个人 AI 基础设施（Personal AI Infrastructure）"></a>5. 个人 AI 基础设施（Personal AI Infrastructure）</h3><p>这段时间，我越来越在意一个问题。</p>
+<p><strong>假如明天出现了一个能力远超当前模型的新模型，我能不能直接切换过去，同时保留过去几年与 AI 共同积累的一切？</strong></p>
+<p>我的知识、记忆、个人偏好、项目经验、工作流程、人际关系和工具使用习惯，能否被新的 AI 继续使用？</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/zhangga/picx-images-hosting/raw/master/05-personal-ai.62316b.png" title="未来个人 AI 的架构设想。日常经历经筛选后成为个人记忆，上下文服务按任务和授权取用，供不同模型与 AI 助手复用。" class="gallery-item" style="box-shadow: none;"> <img src="https://github.com/zhangga/picx-images-hosting/raw/master/05-personal-ai.62316b.png" alt="未来个人 AI 的架构设想。日常经历经筛选后成为个人记忆，上下文服务按任务和授权取用，供不同模型与 AI 助手复用。"></a></p>
+<p><em>图 4　我设想中的个人 AI 基础设施。用户掌握长期记忆，可以按需更换上层的模型和工具。</em></p>
+<p>我认为，未来个人积累的这些数字资产，应该具有独立于具体模型和 AI 产品的价值。</p>
+<p>模型可以不断升级，工具可以不断替换，个人积累的知识和经验应该能够一直保留下来。</p>
+<p>同时，这些数据应该由用户自己掌握，可以查看、修改、删除、迁移，也能够决定哪些 AI 可以访问哪些内容。</p>
+<p>我认为，这可能会成为未来每个人都需要的一套个人 AI 基础设施。</p>
+<h2 id="八、最后，聊聊我对-AI-未来的一点想象"><a href="#八、最后，聊聊我对-AI-未来的一点想象" class="headerlink" title="八、最后，聊聊我对 AI 未来的一点想象"></a>八、最后，聊聊我对 AI 未来的一点想象</h2><p>过去，我们花了很多时间学习如何使用计算机。学习操作系统、办公软件、搜索引擎、编程语言，以及各种各样的专业工具。</p>
+<p>进入 AI 时代之后，我们又开始学习如何写 Prompt，如何组织上下文，如何使用 Agent、MCP 和 Skills。</p>
+<p>而我越来越期待另外一种交互方式。</p>
+<p><strong>在我不断使用 AI 的同时，AI 也在不断学习如何与我相处。</strong></p>
+<p>它逐渐知道我的工作是什么，知道我关心什么，知道我的习惯，知道我曾经犯过哪些错误，也知道我正在努力实现哪些目标。</p>
+<p>它可以在我需要的时候提供帮助，在我忙碌的时候承担一些工作，在我遗漏重要事情的时候提醒我，在我做出决策之前提供过去的经验。</p>
+<p>当然，它也应该知道自己的边界，把重要的选择留给我。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/zhangga/picx-images-hosting/raw/master/06-companion.101141.png" title="晨光里，一个人沿山间小路向前走，封面上的纸鸟与他并肩飞行" class="gallery-item" style="box-shadow: none;"> <img src="https://github.com/zhangga/picx-images-hosting/raw/master/06-companion.101141.png" alt="晨光里，一个人沿山间小路向前走，封面上的纸鸟与他并肩飞行"></a></p>
+<p>从 HomeAgent 到 CyberStar，过去几个月我一直在尝试构建这样的东西。</p>
+<p>距离理想中的形态还有很长的路，但方向似乎越来越清晰了。</p>
+<p>半年前，我最希望拥有的是一个能够记住我所有知识的 AI。</p>
+<p>现在，我更希望拥有一个能够和我一起积累知识、一起经历事情、一起成长的 AI。</p>
+<p><strong>如果说大模型的发展决定了 AI 能有多聪明，那么我们与 AI 共同经历的时间，或许会决定它能有多懂我们。</strong></p>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2026-12-19</span>
+            
+                <span>该篇文章被 Jossy Zhang</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/AI/'>
+                            AI
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/%E7%AC%94%E8%AE%B0/'>
+                            笔记
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/ue-console-concurrent-udp-ping-postmortem/'>一次 UE 主机端并发 UDP 测速导致“无法连接服务器”的排查与复盘</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/v8-optimize/">《鸣潮》TypeScript、PuerTS 与 V8 优化实践</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+
+     
+</div>
+
+
+
+
+                    
+
+                    <div class="footer">
+    
+        <span> 
+            © 2016-2025 China 
+
+            
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🌊看过大海的人不会忘记海的广阔🌊</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        wrapEmojis('.paper');
+    });
+</script>
